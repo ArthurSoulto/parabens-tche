@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parabéns, Tchesko! 🎉</title>
+  <meta name="description" content="Landing page com mensagens de aniversário em versão 'óbvio que foi o ChatGPT' – copie e compartilhe no Zap!" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121833;
+      --text: #e7ecff;
+      --muted: #a5b3ff;
+      --accent: #7c9cff;
+      --success: #56f2c3;
+      --shadow: 0 20px 40px rgba(0,0,0,.35);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial;
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 80% -10%, #1b2260 0%, transparent 60%),
+                  radial-gradient(800px 400px at -10% 20%, #2a2f7a 0%, transparent 60%),
+                  var(--bg);
+      background-attachment: fixed;
+    }
+    header {
+      max-width: 1100px;
+      margin: 32px auto 12px;
+      padding: 0 20px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .badge { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); opacity: .9 }
+    .badge .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--success); box-shadow: 0 0 12px var(--success); }
+    h1 { font-size: clamp(28px, 6vw, 56px); margin: 8px 0 12px; line-height: 1.05; }
+    .lead { font-size: clamp(16px, 2.2vw, 20px); color: var(--muted); max-width: 60ch }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+    .hero-card { padding: 24px; }
+    .grid { display: grid; gap: 16px; }
+    .grid.messages { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 980px) { .hero { grid-template-columns: 1fr; } .grid.messages { grid-template-columns: 1fr; } }
+
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    button, .btn {
+      --pad: 12px 16px;
+      padding: var(--pad);
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .06s ease, filter .15s ease, background .2s ease;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    button:hover, .btn:hover { transform: translateY(-1px); filter: brightness(1.12); }
+    .btn-primary { background: linear-gradient(180deg, #789dff, #5b7ef0); border-color: transparent; color: #071224; }
+    .btn-ghost { background: transparent; }
+
+    .msg {
+      display: grid;
+      gap: 10px;
+      min-height: 220px;
+    }
+    .msg pre {
+      margin: 0; white-space: pre-wrap; word-break: break-word; line-height: 1.45; font-size: 15.5px;
+    }
+    .msg .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--muted); font-size: 12.5px; }
+
+    .toast { position: fixed; inset: auto 16px 16px auto; padding: 12px 14px; background: #1e2a62; border: 1px solid rgba(255,255,255,.1); color: var(--text); border-radius: 12px; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transform: translateY(10px); transition: all .25s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .footer { max-width: 1100px; margin: 22px auto 60px; padding: 0 20px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .pill { padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,.15); font-size: 12px; color: var(--muted); }
+    .tag-row { display:flex; gap:8px; flex-wrap:wrap }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="badge"><span class="dot"></span> Gerado com carinho e um pouquinho de IA</div>
+        <h1>Feliz aniversário, <span id="nome">@Tchesko</span>! 🎉</h1>
+        <p class="lead">Mensagens engraçadas no estilo “óbvio que foi o ChatGPT”. É só <strong>copiar</strong> e <strong>colar</strong> no Zap. Inclui o famoso checkpoint: <em>“Que Deus te ajude a resolver os B.O’s da Miranda”</em> 😅</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#mensagens">Ver mensagens</a>
+          <button class="btn btn-ghost" id="trocarNome">Trocar @nome</button>
+        </div>
+        <div class="tag-row" style="margin-top:10px">
+          <span class="pill">Modo TI</span>
+          <span class="pill">Versões Stand‑up</span>
+          <span class="pill">Patch Notes</span>
+          <span class="pill">TDAH Edition</span>
+        </div>
+      </div>
+      <div class="hero-card card">
+        <div style="display:grid; gap:10px">
+          <div style="font-weight:700; font-size:18px">Mensagem destaque</div>
+          <pre id="destaque" style="margin:0; font-size:16px; line-height:1.5">🎉 Feliz aniversário, @Tchesko!
+Após analisar 3.4 bilhões de parabéns, cheguei à versão otimizada:
+✅ Que Deus te abençoe
+✅ Que Ele te dê juízo (ainda em beta 😂)
+✅ Saúde, paciência, alegria e vigor
+✅ Que Deus te ajude a resolver os B.O’s da Miranda em horários indecentes
+✅ Continue sendo esse cara top, 100% original e sem bugs
+
+Nós te amamos! 🤖❤️ 🥳🦷👏🏻🎁🫶🏻</pre>
+          <div class="actions">
+            <button onclick="copiar('#destaque')">Copiar</button>
+            <a class="btn" id="whats1" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mensagens" style="max-width:1100px; margin: 16px auto 0; padding: 0 20px 40px">
+    <h2 style="margin: 10px 0 14px">Outras versões</h2>
+    <div class="grid messages">
+
+      <!-- Patch Notes -->
+      <article class="card msg">
+        <div class="meta">Versão: Patch Notes 2025.0 <span>🤖</span></div>
+        <pre>🚨 Release Notes: Aniversário do @Tchesko – Versão 2025.0
+
+🛠️ Bug fix: +1 ano de juízo (em beta)
+💊 Patch: saúde, paciência, alegria e vigor
+🆕 Feature: suporte divino para B.O’s da Miranda 24/7
+💡 Known issue: continua top demais pra conviver com meros mortais
+
+Status: EXEMPLO ATIVO ❤️</pre>
+        <div class="actions">
+          <button onclick="copiar(this.parentElement.previousElementSibling)">Copiar</button>
+        </div>
+      </article>
+
+      <!-- Oráculo -->
+      <article class="card msg">
+        <div class="meta">Versão: Profecia do Oráculo <span>🔮</span></div>
+        <pre>🎭 Ouvi vozes do Wi‑Fi dizendo:
+“@Tchesko receberá juízo (se Deus quiser), saúde, paciência, alegria e vigor,
+e terá o superpoder de enfrentar os B.O’s da Miranda que brotam na madrugada.”
+
+Assim está escrito: continue top, exemplo em alto-relevo. 🤖🔥</pre>
+        <div class="actions">
+          <button onclick="copiar(this.parentElement.previousElementSibling)">Copiar</button>
+        </div>
+      </article>
+
+      <!-- Stand-up -->
+      <article class="card msg">
+        <div class="meta">Versão: Stand‑up <span>🎤</span></div>
+        <pre>Pessoal, parabéns pro @Tchesko!
+Lista oficial do ChatGPT:
+• Deus abençoe ✅
+• Juízo (se tiver estoque no céu) ✅
+• Saúde, paciência, alegria, vigor ✅
+• Debug divino nos B.O’s da Miranda às 3 da manhã ✅
+
+Conclusão: exemplo e bugado ao mesmo tempo. 🥳🦷</pre>
+        <div class="actions">
+          <button onclick="copiar(this.parentElement.previousElementSibling)">Copiar</button>
+        </div>
+      </article>
+
+      <!-- SysAdmin Script -->
+      <article class="card msg">
+        <div class="meta">Versão: SysAdmin Script <span>🧑‍💻</span></div>
+        <pre>#!/bin/bash
+echo "🎉 Feliz Aniversário, @Tchesko!"
+echo ">> Granting: juízo, saúde, paciência, alegria e vigor"
+echo ">> Installing patch: resolver B.O’s da Miranda (24/7)"
+echo ">> Warning: processo 'TDAH.exe' segue rodando em background"
+echo ">> Note: continue top_user --role=EXEMPLO"
+echo "Nós te amamos ❤️"</pre>
+        <div class="actions">
+          <button onclick="copiar(this.parentElement.previousElementSibling)">Copiar</button>
+        </div>
+      </article>
+
+      <!-- Fluxo TDAH -->
+      <article class="card msg">
+        <div class="meta">Versão: Fluxo TDAH <span>⚡</span></div>
+        <pre>Feliz aniversário, @Tchesko! 🎉
+Eu ia te desejar saúde… lembrei da paciência… pera, e o juízo? Ah, alegria!
+Enfim, que Deus te abençoe em todos os checkpoints.
+E que Ele dê aquele debug celestial nos B.O’s da Miranda às 3 da manhã.
+Você é o multi‑thread humano: top + exemplo. 🤖🖥️🦷❤️</pre>
+        <div class="actions">
+          <button onclick="copiar(this.parentElement.previousElementSibling)">Copiar</button>
+        </div>
+      </article>
+
+      <!-- Extra curta meme -->
+      <article class="card msg">
+        <div class="meta">Versão: Memética curtinha <span>⚙️</span></div>
+        <pre>@Tchesko, parabéns!
+Que Deus abençoe, adicione juízo, buff de saúde/paciência/alegria/vigor,
+e modo God‑mode pros B.O’s da Miranda.
+Ass: ChatGPT (óbvio). ❤️</pre>
+        <div class="actions">
+          <button onclick="copiar(this.parentElement.previousElementSibling)">Copiar</button>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <div id="toast" class="toast">Copiado! Agora é só colar no Zap 🎯</div>
+
+  <footer class="footer">
+    <span>© 2025 – Feito com 🤖 + ☕</span>
+    <span>Precisa de outra vibe? Pode editar o texto direto aqui.</span>
+  </footer>
+
+  <script>
+    function copiar(elOrSelector){
+      const el = typeof elOrSelector === 'string' ? document.querySelector(elOrSelector) : elOrSelector;
+      const texto = el.innerText;
+      navigator.clipboard.writeText(texto).then(()=>{
+        const t = document.getElementById('toast');
+        t.classList.add('show');
+        clearTimeout(window._t);
+        window._t = setTimeout(()=>t.classList.remove('show'), 1600);
+        // Atualiza link do WhatsApp se for o destaque
+        if(el.id === 'destaque'){
+          const url = 'https://wa.me/?text=' + encodeURIComponent(texto);
+          document.getElementById('whats1').href = url;
+        }
+      });
+    }
+
+    // Trocar @nome dinamicamente
+    const trocarBtn = document.getElementById('trocarNome');
+    trocarBtn.addEventListener('click', ()=>{
+      const atual = document.getElementById('nome').textContent;
+      const novo = prompt('Qual @nome deve aparecer nas mensagens?', atual);
+      if(!novo) return;
+      document.getElementById('nome').textContent = novo;
+      // Substitui nos blocos de mensagens
+      document.querySelectorAll('pre').forEach(p=>{
+        p.textContent = p.textContent.replaceAll(/@[^\s!?,.\n]+/g, novo);
+      });
+    });
+
+    // Inicializa link do WhatsApp com o destaque atual
+    (function(){
+      const texto = document.getElementById('destaque').innerText;
+      document.getElementById('whats1').href = 'https://wa.me/?text=' + encodeURIComponent(texto);
+    })();
+  </script>
+</body>
+</html>
